@@ -1,0 +1,22 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# ---- 密钥与本地配置 ----
+.env
+*.local
+
+# ---- 运行产物（目录保留 .gitkeep，内容不入库）----
+data/logs/*
+data/reports/*
+data/backups/*
+data/output/*
+data/input/*
+!data/logs/.gitkeep
+!data/reports/.gitkeep
+!data/backups/.gitkeep
+!data/output/.gitkeep
+!data/input/.gitkeep

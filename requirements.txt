@@ -1,0 +1,15 @@
+# LLM-Pose-Classifier 依赖清单
+# 版本基于本机 Python 3.7.9 环境锁定，均已实测可安装运行
+# 安装命令（国内推荐清华镜像加速）：
+#   pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+
+# ---- 直接依赖：项目代码 import 的第三方包 ----
+requests==2.31.0            # HTTP 请求库，用于调用 OpenAI 兼容视觉 API
+python-dotenv==0.21.1       # 自动加载项目根目录 .env 环境变量（config/settings.py 使用）
+Pillow==9.5.0               # 图片解码校验，识别损坏图片（PIL 接口）
+
+# ---- 传递依赖：requests 的间接依赖，固定版本保证安装可复现 ----
+urllib3==2.0.7              # requests 底层 HTTP 连接池
+certifi==2026.6.17          # CA 根证书
+idna==3.10                  # 国际化域名（IDNA）解析
+charset-normalizer==3.4.7   # 响应字符集自动检测
