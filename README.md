@@ -15,6 +15,36 @@
 
 ---
 
+## 处理架构
+
+```mermaid
+flowchart LR
+    SCAN["图片目录扫描<br/>src/image_loader.py"]
+    CHK["文件头/解码校验<br/>原图备份 + 断点跳过"]
+    POOL["ThreadPoolExecutor<br/>可控多线程并发"]
+    LIM["src/rate_limiter.py<br/>线程安全 QPS 全局限流"]
+    API["src/api_client.py<br/>视觉大模型 API（GLM-4V 等）"]
+    RETRY["指数退避 + 随机抖动重试<br/>应对 429 / 503 波动"]
+    PARSE["JSON 提取 + 置信度过滤<br/>低于阈值归入无法识别"]
+    ARCH["自动分类归档<br/>站姿 / 坐姿 / 躺姿 / 无法识别"]
+    RPT["明细 CSV &amp; Markdown 报告<br/>+ evaluator.py 混淆矩阵评测"]
+
+    SCAN --> CHK --> POOL --> LIM --> API
+    API -. "超时 / 429 / 503" .-> RETRY -.-> LIM
+    API --> PARSE
+    PARSE --> ARCH
+    PARSE --> RPT
+
+    classDef io fill:#1e293b,stroke:#38bdf8,color:#f8fafc
+    classDef ctl fill:#172554,stroke:#818cf8,color:#f8fafc
+    classDef out fill:#0f291e,stroke:#34d399,color:#f8fafc
+    class SCAN,CHK io
+    class POOL,LIM,API,RETRY,PARSE ctl
+    class ARCH,RPT out
+```
+
+---
+
 ## 技术亮点
 
 ### 🔧 工程化设计
